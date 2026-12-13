@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#667eea" />
+    <title>Weather PRO</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="js/main.js"></script>
+  </head>
+  <body>
+    <button class="utility-btn dark-mode-btn" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+      <span class="material-symbols-outlined" aria-hidden="true">dark_mode</span>
+    </button>
+    <button class="utility-btn location-btn" type="button" aria-label="Use my current location" title="Use my current location">
+      <span class="material-symbols-outlined" aria-hidden="true">location_on</span>
+    </button>
+
+    <main class="main-container">
+      <form class="input-container" role="search">
+        <label class="visually-hidden" for="city-input">Search city</label>
+        <input id="city-input" class="city-input" type="search" placeholder="Search city" autocomplete="off" />
+        <button class="search-btn" type="submit" aria-label="Search weather">
+          <span class="material-symbols-outlined" aria-hidden="true">search</span>
+        </button>
+      </form>
+
+      <p class="status-message" role="status" aria-live="polite"></p>
+
+      <section class="weather-info" aria-label="Current weather" hidden>
+        <div class="current-weather">
+          <div class="current-copy">
+            <h1 class="country-txt"></h1>
+            <p class="temp-txt"></p>
+            <h2 class="condition-txt"></h2>
+            <p class="current-date-txt"></p>
+            <div class="extra">
+              <p>Humidity: <span class="humidity-value-txt"></span></p>
+              <p>Wind: <span class="wind-value-txt"></span></p>
+            </div>
+          </div>
+          <img class="weather-summary-img" alt="Current weather condition" />
+        </div>
+
+        <section class="forecast-section" aria-label="Five day forecast">
+          <div class="forecast-item-container"></div>
+        </section>
+
+        <section class="chart-section" aria-label="Five day temperature chart">
+          <canvas id="chart" role="img" aria-label="Forecast temperatures over the next five days"></canvas>
+        </section>
+      </section>
+
+      <section class="section-message search-city">
+        <svg class="empty-illustration" viewBox="0 0 240 205" role="img" aria-label="Person searching for weather">
+          <circle cx="177" cy="29" r="17" fill="none" stroke="currentColor" stroke-width="8" />
+          <path d="m190 42 18 18" stroke="currentColor" stroke-width="9" stroke-linecap="round" />
+          <rect x="48" y="58" width="137" height="116" rx="16" fill="none" stroke="currentColor" stroke-width="5" opacity=".8" />
+          <rect x="63" y="75" width="34" height="21" rx="6" fill="currentColor" opacity=".9" />
+          <rect x="63" y="107" width="34" height="21" rx="6" fill="currentColor" opacity=".7" />
+          <rect x="63" y="139" width="34" height="21" rx="6" fill="currentColor" opacity=".7" />
+          <circle cx="130" cy="78" r="16" fill="#f0c4a8" />
+          <path d="M113 78c0-24 36-26 39 0-7-6-14-9-21-9-5 4-11 7-18 9Z" fill="#27253b" />
+          <path d="M114 99c8-9 26-9 34 0l11 43-19 4-6-27-4 28-22-3 4-45Z" fill="#37334d" />
+          <path d="m113 106-16-21 7-7 22 16m13 3 13-22 9 5-10 35" fill="none" stroke="#f0c4a8" stroke-width="9" stroke-linecap="round" />
+          <path d="m122 143-4 37-13 3 4-41m22 0 10 37 13 1-9-43" fill="#27253b" />
+          <path d="M20 190h198" stroke="currentColor" stroke-width="2" opacity=".5" />
+          <path d="M205 189c-2-20 4-29 14-39m-13 28c-12-2-17-9-18-19m18 9c11-1 16-7 18-15" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" />
+        </svg>
+        <div>
+          <h2>Search City</h2>
+          <p>Enter a city name to get weather information</p>
+        </div>
+      </section>
+
+      <section class="section-message not-found" hidden>
+        <span class="material-symbols-outlined error-icon" aria-hidden="true">location_off</span>
+        <div>
+          <h2>City Not Found</h2>
+          <p>Please check the city name and try again</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>

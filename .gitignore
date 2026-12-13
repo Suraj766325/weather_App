@@ -1,0 +1,2 @@
+# API keys are exposed in browser requests; never publish your local key.
+js/config.js
